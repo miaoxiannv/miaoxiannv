@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>preview · miaoxiannv — 晴空玻璃温室实验室</title>
+<style>
+  :root { --page:#FFFFFF; --ink:#1F2328; --sub:#59636E; --link:#0969DA; --border:#D1D9E0; }
+  html.dark { --page:#0D1117; --ink:#F0F6FC; --sub:#9198A1; --link:#4493F8; --border:#3D444D; }
+  body { margin:0; background:var(--page); color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+         transition:background .2s ease,color .2s ease; }
+  .bar { position:sticky; top:0; z-index:9; display:flex; justify-content:space-between; align-items:center;
+         padding:10px 24px; background:var(--page); border-bottom:1px solid var(--border); }
+  .bar span { font:600 13px/1.2 inherit; color:var(--sub); }
+  .bar button { font:600 13px/1 inherit; font-family:inherit; padding:8px 16px; border-radius:9999px;
+         border:1px solid #1484B8; background:#1484B8; color:#FFFFFF; cursor:pointer; }
+  html.dark .bar button { border-color:#2C9EC9; background:#2C9EC9; }
+  article { max-width:832px; margin:0 auto; padding:32px 32px 64px; font-size:15px; line-height:1.65; }
+  article p { color:var(--ink); margin:16px 0; }
+  article a { color:var(--link); text-decoration:none; }
+  article a:hover { text-decoration:underline; }
+  article img { max-width:100%; height:auto; display:block; margin:8px auto; }
+  .cover { margin:0; }
+  .badges { text-align:center; margin:8px 0 12px; }
+  .badges a { display:inline-block; vertical-align:middle; }
+  .badges img { display:inline-block; margin:0 4px; vertical-align:middle; }
+  table.gh { border-collapse:collapse; width:100%; margin:12px 0 16px; font-size:14px; }
+  table.gh th, table.gh td { padding:7px 13px; border:1px solid var(--border); text-align:left; }
+  table.gh th { font-weight:600; }
+  table.gh td:first-child { white-space:nowrap; color:var(--sub); }
+  table.gh td:nth-child(2) { white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span>miaoxiannv / README · 晴空玻璃温室实验室 · 832px GitHub 容器预览</span>
+  <button id="toggle" onclick="flip()">◐ 切换深色模式</button>
+</div>
+<article>
+  <img class="cover" src="assets/gallery/cover-v1.svg" width="100%" alt="你好，我是 miaoxiannv。算 RNA、造科研工具，偶尔放 Agent 折腾点好玩的。">
+
+  <a href="https://github.com/miaoxiannv/ImmunoASO" style="display:block">
+    <img data-sw="flagship" src="assets/gallery/flagship-light.svg" width="100%" alt="温室 · 代表作 ImmunoASO v4.2">
+  </a>
+
+  <div class="badges">
+    <a href="https://github.com/miaoxiannv/ImmunoASO/stargazers">
+      <img id="b-stars" src="https://img.shields.io/github/stars/miaoxiannv/ImmunoASO?style=flat-square&label=%E2%98%85&labelColor=FFFFFF&color=1484B8" alt="ImmunoASO Stars">
+    </a>
+    <img id="b-stack" src="https://img.shields.io/badge/Stack-Python%20%C2%B7%20PyTorch%20%C2%B7%20C%2B%2B17-C4663B?style=flat-square&labelColor=FFFFFF" alt="Python · PyTorch · C++17">
+  </div>
+
+  <a href="https://github.com/miaoxiannv?tab=repositories" style="display:block">
+    <img data-sw="toolkit" src="assets/gallery/toolkit-light.svg" width="100%" alt="温室 · 工具架">
+  </a>
+
+  <table class="gh">
+    <thead>
+      <tr><th></th><th>仓库</th><th>做什么</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>代表作</td><td><a href="https://github.com/miaoxiannv/ImmunoASO">ImmunoASO</a></td><td>单碱基核酸药设计平台：先看清 APA 剪切与蛋白因果调控，再挑出空间位阻 ASO，兼顾 TLR7/8 免疫安全与脱靶评估</td></tr>
+      <tr><td>投稿绘图</td><td><a href="https://github.com/miaoxiannv/Figure-skill">Figure-skill</a></td><td>面向 Nature / Science / Immunity 的投稿级矢量 PDF 绘图技能，锁定期刊色板与出图前自动质检</td></tr>
+      <tr><td>科研技能</td><td><a href="https://github.com/miaoxiannv/claude-code-skills">claude-code-skills</a></td><td>给 Claude Code / Codex 用的科研技能包：CLIP / LACE-seq 下游分析与期刊图表重绘工作流</td></tr>
+      <tr><td>日常工具</td><td><a href="https://github.com/miaoxiannv/Tools">Tools</a></td><td>科研日常小工具箱：文献分析界面 Franklin、Crossref 批量速读、GTF 基因 ID 转换与序列翻译</td></tr>
+      <tr><td>组学流程</td><td><a href="https://github.com/miaoxiannv/Pocillopora-damicornis">Pocillopora-damicornis</a></td><td>造礁珊瑚单细胞与比较转录组流程：参考基因组构建、跨物种 10X 矩阵合并、多库注释与 GSEA</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>科研之外</strong> — 显卡空闲时偶尔放 Agent 折腾点好玩的：<a href="https://github.com/miaoxiannv/makefun-gta6">makefun-gta6</a> 是用 Three.js 跑在浏览器里的海岸开放世界沙盒（Port Solano），交通、通缉、任务与落日海面全交给 Agent 搭出来；<a href="https://github.com/miaoxiannv/token-radar">token-radar</a> 是基于 DefiLlama 快照给 200 个未发币协议做对标估值与风险折价的极简雷达。</p>
+
+  <img data-sw="footer" src="assets/gallery/footer-light.svg" width="100%" alt="© miaoxiannv · GitHub @miaoxiannv · Beijing">
+</article>
+<script>
+function flip() {
+  var dark = document.documentElement.classList.toggle('dark');
+  var mode = dark ? 'dark' : 'light';
+  var bg = dark ? '0D1117' : 'FFFFFF';
+  document.querySelectorAll('img[data-sw]').forEach(function(im) {
+    im.src = 'assets/gallery/' + im.getAttribute('data-sw') + '-' + mode + '.svg';
+  });
+  document.getElementById('b-stars').src =
+    'https://img.shields.io/github/stars/miaoxiannv/ImmunoASO?style=flat-square&label=%E2%98%85&labelColor=' + bg + '&color=1484B8';
+  document.getElementById('b-stack').src =
+    'https://img.shields.io/badge/Stack-Python%20%C2%B7%20PyTorch%20%C2%B7%20C%2B%2B17-C4663B?style=flat-square&labelColor=' + bg;
+  document.getElementById('toggle').textContent = dark ? '◑ 切换浅色模式' : '◐ 切换深色模式';
+}
+if (location.hash === '#dark') flip();
+</script>
+</body>
+</html>
