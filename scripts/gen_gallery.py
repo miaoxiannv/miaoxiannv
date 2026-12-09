@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """晴空玻璃温室实验室 — miaoxiannv GitHub Profile 视觉资产生成器
 首图 assets/cover.webp（2000×1004 晴空临海红陶瓦木框玻璃温室像素画）原样保留，绝不做任何改动；
-本脚本按字节将其 base64 内嵌到 cover-v1.svg，并在底边实时采样原图末行颜色绘出像素溶解涟漪；
+本脚本按字节将其 base64 内嵌到 cover-v2.svg，并在底边实时采样原图末行颜色绘出像素溶解涟漪；
 其余浅/深双主题 SVG（flagship / toolkit / footer）色板与像素图形均围绕首图统一生成。
 改资产一律修改本文件后重新运行，不手改 assets/gallery/*.svg。
 """
@@ -77,10 +77,10 @@ FLUOR_BG = "#173847"
 
 # 工具架 2×2 生态标本台：(组名, 组色, 图标键, 仓库名, 简短说明)
 BENCHES = [
-    ("投稿绘图", ROOF, "easel", "Figure-skill", "Nature/Science 矢量 PDF"),
-    ("科研技能", MEADOW, "scroll", "claude-code-skills", "CLIP / LACE-seq · 绘图流"),
-    ("日常工具", SKY, "flask", "Tools", "Franklin · 文献与转换"),
-    ("组学流程", CORAL, "coral", "Pocillopora-damicornis", "单细胞 · 注释与 GSEA"),
+    ("投稿成图", ROOF, "easel", "Figure-skill", "单信息矢量 PDF 与质检"),
+    ("科研技能", MEADOW, "scroll", "claude-code-skills", "CLIP 测序与图表重绘"),
+    ("案头工具", SKY, "flask", "Tools", "文献解析与 GTF 转换"),
+    ("鹿角珊瑚", CORAL, "coral", "Pocillopora-damicornis", "单细胞与比较转录组流程"),
 ]
 
 # 像素图形共用色表
@@ -341,16 +341,16 @@ def cover():
         f'<image href="data:image/webp;base64,{data}" x="0" y="0" width="{W}" height="{H}"/>',
         dissolve_ripple(W, H, rows=rows, cell=cell, seed=2026),
         '<g filter="url(#lift)">',
-        t(100, 118, "GITHUB · @MIAOXIANNV", "sans", 26, "#FFFFFF", weight=600, ls=1.2),
-        t(96, 220, "你好，我是 miaoxiannv。", "sans", 86, "#FFFFFF", weight=600, ls=-1.2),
-        t(100, 294, "算 RNA、造科研工具，偶尔放 Agent 折腾点好玩的。", "sans", 36, "#FFFFFF", weight=400),
+        t(100, 118, "GITHUB · @MIAOXIANNV", "sans", 26, "#FFFFFF", weight=600, ls=1.4),
+        t(96, 224, "miaoxiannv", "sans", 96, "#FFFFFF", weight=600, ls=-2.0),
+        t(100, 298, "灯下读碱基，制科研器物，窗外留一座海港。", "sans", 36, "#FFFFFF", weight=400, ls=0.4),
         "</g>",
     ]
     return svg(
         W,
         H + rows * cell,
         "\n".join(b),
-        "你好，我是 miaoxiannv。算 RNA、造科研工具，偶尔放 Agent 折腾点好玩的。（像素画：晴空碧海旁的红陶瓦玻璃温室，屋内亮着暖灯与粉色珊瑚水缸，屋外绿树开粉花）",
+        "miaoxiannv — 灯下读碱基，制科研器物，窗外留一座海港。（像素画：晴空碧海旁的红陶瓦玻璃温室，屋内亮着暖灯与粉色珊瑚水缸，屋外绿树开粉花）",
     )
 
 
@@ -427,13 +427,13 @@ def flagship(th, T):
     """代表作 ImmunoASO（1200×380，完全透明无外框）。
     左列介绍文字（x=64），右列 13×4 = 52 格微缩分子玻片矩阵（5×5 像素×8px = 40px，间距 5px，右缘对齐 1152）。"""
     b = [
-        t(64, 92, "温室 · 代表作", "sans", 16, T["slate"], weight=600, ls=0.2),
-        t(178, 92, "v4.2", "sans", 14, T["ember"], weight=600),
+        t(64, 92, "晴窗 · 卷首", "sans", 16, T["slate"], weight=600, ls=0.2),
+        t(162, 92, "v4.2", "sans", 14, T["ember"], weight=600),
         t(64, 138, "ImmunoASO", "mono", 22, T["ink"], weight=600),
-        t(64, 196, "把核酸药，算到单个碱基。", "sans", 40, T["ink"], weight=600, ls=-0.8),
-        t(64, 246, "先看清 APA 剪切与蛋白因果调控，再挑出空间位阻 ASO。", "sans", 17, T["slate"]),
-        t(64, 274, "同时评估 TLR7/8 免疫安全与脱靶，湿实验盲测表现扎实。", "sans", 17, T["slate"]),
-        t(64, 322, "查看项目 ›", "sans", 17, T["link"], weight=500),
+        t(64, 196, "静移剪切，不惊免疫。", "sans", 40, T["ink"], weight=600, ls=-0.6),
+        t(64, 246, "依单碱基物理与 RBP 结合因果，重定人类 APA 剪切位。", "sans", 17, T["slate"]),
+        t(64, 274, "以空间位阻设计，兼顾 TLR7/8 免疫规避与脱靶校核。", "sans", 17, T["slate"]),
+        t(64, 322, "查看 ImmunoASO ›", "sans", 17, T["link"], weight=500),
     ]
     rnd = random.Random(42)
     # 7 个分布均衡的候选 ASO 热点格，各自不同呼吸周期（2.7s–5.2s）
@@ -456,14 +456,14 @@ def flagship(th, T):
         )
     b.append(f'<g class="px">{"".join(tiles)}</g>')
     y_cap = y0 + 4 * size + 3 * gap + 32
-    b.append(t(x0, y_cap, "序列切片 · 剪切与结合窗口", "sans", 15, T["slate"]))
+    b.append(t(x0, y_cap, "序列微切片 · 52 窗口", "sans", 15, T["slate"]))
     b.append(sq(1146, y_cap - 5, 10, LAMP))
-    b.append(t(1132, y_cap, "亮灯 · 候选 ASO 位点", "sans", 15, T["slate"], anchor="end"))
+    b.append(t(1132, y_cap, "ASO 静默落位", "sans", 15, T["slate"], anchor="end"))
     return svg(
         1200,
         380,
         "\n".join(b),
-        "温室 · 代表作 ImmunoASO v4.2 — 把核酸药，算到单个碱基。右侧为 52 格 RNA 序列切片与 7 个亮灯候选 ASO 位点。",
+        "晴窗 · 卷首 ImmunoASO v4.2 — 静移剪切，不惊免疫。右侧为 52 格 RNA 序列微切片与 7 处 ASO 静默落位。",
     )
 
 
@@ -478,8 +478,8 @@ def toolkit(th, T):
     """工具架生态图（1200×596）：左侧科研工作台 + 右侧 2×2 四座像素标本台 + 平滑虚线航道。"""
     MY, MH = 164, 400
     b = [
-        t(48, 72, "温室 · 工具架", "sans", 16, T["slate"], weight=600, ls=0.2),
-        t(48, 128, "做科研时，顺手造的。", "sans", 40, T["ink"], weight=600),
+        t(48, 72, "温室 · 器物架", "sans", 16, T["slate"], weight=600, ls=0.2),
+        t(48, 128, "灯下器物，各安其序。", "sans", 40, T["ink"], weight=600, ls=-0.6),
         t(1152, 128, "全部仓库 ↗", "sans", 17, T["link"], weight=500, anchor="end"),
         f'<rect x="48" y="{MY}" width="1104" height="{MH}" rx="12" fill="{T["bench"]}"/>',
     ]
@@ -519,8 +519,8 @@ def toolkit(th, T):
     b.append(f'<rect x="88" y="{MY + 74}" width="212" height="40" rx="6" fill="{T["card"]}"/>')
     b.append(t(194, MY + 100, "miaoxiannv / lab", "mono", 16, T["ink"], weight=600, anchor="middle"))
     b.append(draw_sprite(88, MY + 132, WORKBENCH_SPRITE, cell=4))
-    b.append(t(88, MY + 266, "出图、读文献、跑组学", "sans", 16, T["slate"]))
-    b.append(t(88, MY + 292, "把琐碎步骤收进一处", "sans", 16, T["slate"]))
+    b.append(t(88, MY + 266, "测序分析 · 投稿成图", "sans", 16, T["slate"]))
+    b.append(t(88, MY + 292, "文献整理 · 珊瑚转录", "sans", 16, T["slate"]))
 
     # 平滑虚线航道：共享水平主干（y = MY + 184，位于两排标本台之间的空廊）+ 4 条无重叠分岔曲线
     cy = MY + 184
@@ -555,7 +555,7 @@ def toolkit(th, T):
         t(
             600,
             MY + MH - 26,
-            "重复的活交给脚本和技能，把时间留给科学问题本身。",
+            "把反复工序写定成器，余下灯火，留给问题本身。",
             "sans",
             16,
             T["slate"],
@@ -567,7 +567,7 @@ def toolkit(th, T):
         1200,
         MY + MH + 32,
         "\n".join(b),
-        f"温室 · 工具架：科研工作台通往四座像素标本台，包含仓库 {repos}。",
+        f"温室 · 器物架：灯下器物，各安其序。科研工作台通往四座像素标本台，包含仓库 {repos}。",
     )
 
 
@@ -579,14 +579,14 @@ def footer(th, T):
         t(
             164,
             55,
-            "© miaoxiannv · GitHub @miaoxiannv · Beijing · 晴空下，慢慢把分子算清，把工具磨顺。",
+            "© miaoxiannv · GitHub @miaoxiannv · Beijing · 一盏灯，一缸珊瑚，与窗外晴海。",
             "sans",
             15,
             T["slate"],
             ls=-0.1,
         ),
     ]
-    return svg(1200, 96, "\n".join(b), "miaoxiannv 主页页脚：迷你像素玻璃温室与粉花绿树")
+    return svg(1200, 96, "\n".join(b), "miaoxiannv 主页页脚：一盏灯，一缸珊瑚，与窗外晴海。")
 
 
 def main():
@@ -603,7 +603,7 @@ def main():
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(content)
             count += 1
-    cover_path = os.path.join(OUT, "cover-v1.svg")
+    cover_path = os.path.join(OUT, "cover-v2.svg")
     with open(cover_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(cover())
     count += 1
