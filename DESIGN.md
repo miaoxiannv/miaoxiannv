@@ -1,6 +1,6 @@
-# 海岸灯塔 · GitHub 主页
+# 橘猫钓星星 · GitHub 主页
 
-编辑 README.md 更新文字。运行 python scripts/dusk.py 重新生成 assets/dusk.svg。preview.html 为本地预览快照。
+编辑 README.md 更新文字。运行 python scripts/cat.py 重新生成 fishing.svg 和 happy.svg，背景来自 scripts/dusk.py。第二幕在 snack.md。preview.html 为本地预览快照。
 
 ---
 
