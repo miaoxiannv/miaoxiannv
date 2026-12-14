@@ -1,3 +1,11 @@
+# 海岸灯塔 · GitHub 主页
+
+编辑 README.md 更新文字。运行 python scripts/dusk.py 重新生成 assets/dusk.svg。preview.html 为本地预览快照。
+
+---
+
+以下为旧版设计存档，仅适用于温室版。
+
 # 设计规格 · 晴空玻璃温室实验室
 
 ## 概念
